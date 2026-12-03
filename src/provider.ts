@@ -16,6 +16,7 @@ export class LineCountProvider implements vscode.FileDecorationProvider {
   async provideFileDecoration(uri: vscode.Uri): Promise<vscode.FileDecoration | undefined> {
     // settings.json can hold anything, whatever the schema in package.json says.
     const config = vscode.workspace.getConfiguration('locHint');
+    if (config.get('enabled') === false) return undefined;
     const exclude = config.get('exclude');
     const path = vscode.workspace.asRelativePath(uri, false);
     if (Array.isArray(exclude) && exclude.some(g => typeof g === 'string' && minimatch(path, g, { dot: true }))) return undefined;

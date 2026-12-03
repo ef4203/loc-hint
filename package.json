@@ -18,9 +18,21 @@
     "onStartupFinished"
   ],
   "contributes": {
+    "commands": [
+      {
+        "command": "locHint.toggle",
+        "title": "Toggle Line Counts",
+        "category": "loc-hint"
+      }
+    ],
     "configuration": {
       "title": "loc-hint",
       "properties": {
+        "locHint.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show line counts in the Explorer. The \"loc-hint: Toggle Line Counts\" command flips this setting."
+        },
         "locHint.fontSize": {
           "type": "integer",
           "default": 90,

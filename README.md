@@ -14,6 +14,7 @@ Lines are counted like `wc -l`: the number of line breaks, plus one if the last 
 
 | Setting | Default | Effect |
 | --- | --- | --- |
+| `locHint.enabled` | `true` | Shows the counts. Run **loc-hint: Toggle Line Counts** from the Command Palette (Cmd+Shift+P / Ctrl+Shift+P) to flip it. |
 | `locHint.fontSize` | `90` | Size of the count text, in percent of the file name's size (50–150). |
 | `locHint.maxFileSizeMB` | `2` | Larger files are not read. Their tooltip shows the size instead of a count. |
 | `locHint.exclude` | `[]` | Glob patterns, matched against the workspace-relative path, for files that get no count (e.g. `**/*.min.js`). |

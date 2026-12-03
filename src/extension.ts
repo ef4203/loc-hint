@@ -40,6 +40,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<{ prov
     vscode.workspace.onDidCloseTextDocument(doc => refresh.add(doc.uri)),
     // Settings are read on every request and checked before the cache, so redrawing is enough.
     vscode.workspace.onDidChangeConfiguration(e => { if (e.affectsConfiguration('locHint')) refresh.add(); }),
+    vscode.commands.registerCommand('locHint.toggle', toggle),
   );
 
   const api = { provider, refresh };
@@ -53,6 +54,15 @@ export async function activate(context: vscode.ExtensionContext): Promise<{ prov
   context.subscriptions.push(git.onDidOpenRepository(repo => { watch(repo); setTimeout(register, 500); }));
   if (git.repositories.length) setTimeout(register, 500);
   return api;
+}
+
+// Flips locHint.enabled where it is set, so a workspace value doesn't override the change.
+function toggle(): Thenable<void> {
+  const config = vscode.workspace.getConfiguration('locHint');
+  const target = config.inspect('enabled')?.workspaceValue === undefined
+    ? vscode.ConfigurationTarget.Global
+    : vscode.ConfigurationTarget.Workspace;
+  return config.update('enabled', config.get('enabled') === false, target);
 }
 
 // Missing on the web, or when the user disabled Git (getAPI throws then).
