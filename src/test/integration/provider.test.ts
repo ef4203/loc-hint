@@ -109,8 +109,20 @@ describe('settings', () => {
   const colorId = async (uri: vscode.Uri) => ((await api.provider.provideFileDecoration(uri))?.color as { id: string } | undefined)?.id;
 
   afterEach(async () => {
-    for (const key of ['fontSize', 'maxFileSizeMB', 'exclude'])
+    for (const key of ['enabled', 'fontSize', 'maxFileSizeMB', 'exclude'])
       await vscode.workspace.getConfiguration('locHint').update(key, undefined, vscode.ConfigurationTarget.Global);
+  });
+
+  it('hides and shows the counts with the toggle command', async () => {
+    const file = vscode.Uri.joinPath(root, 'one.txt');
+    let changed = changeFor(root);
+    await vscode.commands.executeCommand('locHint.toggle');
+    await changed;
+    assert.equal(await api.provider.provideFileDecoration(file), undefined);
+    changed = changeFor(root);
+    await vscode.commands.executeCommand('locHint.toggle');
+    await changed;
+    assert.equal(await tooltip(file), '1 line');
   });
 
   it('applies locHint.fontSize to the count text, clamped to 50-150', async () => {
