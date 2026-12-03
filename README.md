@@ -31,15 +31,26 @@ The extension uses only the stable API: one file decoration provider that sets a
 
 ## Install
 
-Not on the Marketplace. Build the package and install it:
+Not on the Marketplace. Download the `.vsix` file from the [latest release](https://github.com/ef4203/loc-hint/releases/latest), then install it:
 
 ```sh
-npm install
-npm run package
 code --install-extension loc-hint-0.1.0.vsix
 ```
 
-Or use *Extensions → … → Install from VSIX…*, then reload the window.
+Or use *Extensions → … → Install from VSIX…*. Reload the window afterwards.
+
+To build the package yourself, run `npm install` and `npm run package`.
+
+## Releasing
+
+On an up-to-date `main`:
+
+```sh
+npm version patch   # or minor / major: bumps package.json, commits and tags
+git push --follow-tags
+```
+
+The pushed `v*` tag starts the [release workflow](.github/workflows/release.yml), which tests, packages and publishes the GitHub release.
 
 ## Development
 
