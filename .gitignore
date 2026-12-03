@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.vsix
+.vscode-test/
+.vscode-test-web/
+test/smoke/out/
+
+# Claude Code
+.agents/
+.claude/

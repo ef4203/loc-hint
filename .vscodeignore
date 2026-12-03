@@ -1,0 +1,6 @@
+# Everything is bundled into dist/; ship only the two bundles, README, LICENSE and package.json.
+**
+!dist/extension.js
+!dist/web/extension.js
+!README.md
+!LICENSE
